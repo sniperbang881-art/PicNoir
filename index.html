@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><title>مدیریت مافیا</title>
+<meta name="claude:search" content="وب‌اپلیکیشن فارسی مدیریت بازی مافیا: ثبت بازیکنان، سناریوهای زودیاک، پدرخوانده و بازپرس، توزیع تصادفی نقش‌ها و نمایش مخفی نقش با یک گوشی مشترک. طراحی مشکی و قرمز، شبیه داشبورد مدیریتی تیره.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050505;--cd:#0b0b0b;--bd:#1f1f1f;--r:#e11d2e;--r2:#9f1218;--tx:#f4f4f4;--mu:#8a8a8a;color-scheme:dark;box-sizing:border-box}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--bg);color:var(--tx);font-family:Vazirmatn,Tahoma,sans-serif}
+body{padding-top:env(safe-area-inset-top,0px);padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+.pg{max-width:720px;margin:auto;padding:22px 16px;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.pill{display:inline-block;font-size:11px;color:var(--r);border:1px solid #3a1014;background:#14070a;border-radius:99px;padding:3px 12px;letter-spacing:1px}
+h1{font-size:34px;font-weight:800;line-height:1.3;margin:8px 0}h1 b{color:var(--r)}
+h2{font-size:20px;margin:18px 0 8px}h3{font-size:16px}
+p.s{color:var(--mu);font-size:14px;line-height:1.9}
+.card{background:var(--cd);border:1px solid var(--bd);border-radius:24px;padding:18px;margin-top:12px;box-shadow:0 8px 30px #0008}
+.red{background:linear-gradient(135deg,var(--r),var(--r2));border-color:#ff4b55}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid .card{margin:0}
+.big{font-size:34px;font-weight:800}.lb{font-size:12px;opacity:.75}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;border:0;border-radius:99px;background:var(--r);color:#fff;font:600 15px Vazirmatn,Tahoma;cursor:pointer;padding:0 20px;transition:.2s;margin-top:10px}
+.btn:active{transform:scale(.97)}.btn.g{background:#111;border:1px solid var(--bd);color:var(--tx)}.btn.d{background:#2a0a0d;color:#ff6b73;border:1px solid #4a1015}.btn[disabled]{opacity:.35}
+.btn.sm{width:auto;min-height:40px;margin:0;padding:0 16px;font-size:13px}
+.row{display:flex;align-items:center;gap:10px;justify-content:space-between;background:#101010;border-radius:16px;padding:10px 14px;margin-top:8px}
+.row span{flex:1}.acts{display:flex;gap:6px}
+input{width:100%;min-height:52px;background:#0f0f0f;border:1px solid var(--bd);border-radius:99px;color:var(--tx);font:15px Vazirmatn,Tahoma;padding:0 20px;outline:0}input:focus{border-color:var(--r)}
+.tag{font-size:11px;border-radius:99px;padding:2px 10px;border:1px solid}
+.tm{color:#ff4b55;border-color:#5a1218}.tc{color:#37d39a;border-color:#12513c}.ti{color:#e6b84a;border-color:#5a4512}
+.role{border-top:1px solid var(--bd);padding:12px 0}.role:first-of-type{border:0}
+nav{position:fixed;bottom:0;inset-inline:0;display:flex;background:#080808f2;border-top:1px solid var(--bd);padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));backdrop-filter:blur(10px);z-index:5}
+nav button{flex:1;background:0;border:0;color:var(--mu);font:12px Vazirmatn,Tahoma;padding:6px;border-radius:99px;cursor:pointer}nav button i{display:block;font-style:normal;font-size:20px}
+nav button.on{color:#fff;background:#1a0a0c}nav button.on i{color:var(--r)}
+#ov,#md{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;padding:20px}
+#ov{background:#000;z-index:30;flex-direction:column;text-align:center}#md{background:#000b}
+.box{background:var(--cd);border:1px solid var(--bd);border-radius:24px;padding:22px;width:100%;max-width:400px;animation:in .25s}
+.rn{font-size:42px;font-weight:800;color:var(--r);margin:10px 0}
+#toast{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);background:#1a0a0c;border:1px solid var(--r);border-radius:99px;padding:10px 20px;font-size:14px;z-index:40;display:none}
+.lm{height:170px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:30px;font-weight:800;color:var(--r);border:1px dashed #4a1015;border-radius:24px}
+.pop{animation:pop .5s cubic-bezier(.2,1.6,.4,1)}@keyframes pop{from{transform:scale(.4) rotate(-8deg);opacity:0}}
+.used{opacity:.35;text-decoration:line-through}.mi{display:flex;align-items:center;gap:14px;cursor:pointer}.mi i{width:48px;height:48px;border-radius:16px;background:#1a0a0c;border:1px solid #3a1014;color:var(--r);display:flex;align-items:center;justify-content:center;font-size:22px;font-style:normal;flex:none}.mi div{flex:1;min-width:0}.mi small{display:block;color:var(--mu);font-size:12px;margin-top:3px}.mi em{color:var(--mu);font-style:normal;font-size:24px}.wait{min-height:58vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+</style></head><body>
+<div id="app"></div>
+<nav><button data-g="home" data-a="go" data-n="home"><i>⌂</i>خانه</button><button data-g="players" data-a="go" data-n="players"><i>☰</i>بازیکنان</button><button data-g="scn" data-a="go" data-n="scn"><i>◈</i>سناریوها</button><button data-g="set" data-a="go" data-n="set"><i>⚙</i>تنظیمات</button></nav>
+<div id="ov"></div><div id="md"></div><div id="toast"></div>
+<script>
+const ld=(k,f)=>{try{const x=localStorage.getItem(k);return x?JSON.parse(x):f}catch(e){return f}};
+const S={p:ld('mf_p',[]),d:ld('mf_d',null),l:ld('mf_l',{used:[],cur:null})};
+const sv=()=>{try{localStorage.setItem('mf_p',JSON.stringify(S.p));localStorage.setItem('mf_d',JSON.stringify(S.d));localStorage.setItem('mf_l',JSON.stringify(S.l))}catch(e){}};
+const $=s=>document.querySelector(s),fa=n=>Number(n).toLocaleString('fa-IR');
+const T={m:'مافیا',c:'شهروند',i:'مستقل'},CL={m:'tm',c:'tc',i:'ti'};
+const SD='وظیفه استدلال، شناسایی مافیا و تأثیرگذاری بر شهروندان برای حذف مافیا.';
+const SC={
+zod:{n:'زودیاک',ds:'سناریوی ۱۲ نفره با نقش مستقل زودیاک که تنها بازی می‌کند.',rules:'پیروزی زودیاک: رسیدن به سه نفر آخر و توافق با یکی از طرفین. پیروزی مافیا: برابری مافیا و شهروند و زنده نبودن زودیاک. پیروزی شهروند: حذف تمام مافیا و زودیاک.',r:[
+['m','آل کاپون','رئیس مافیا و مسئول ترور شب. استعلام کارآگاه از او منفی است.'],
+['m','بمب‌گذار','یک بار در بازی بمب را جلوی یک بازیکن می‌گذارد و کد خنثی‌سازی (۱ تا ۴) را به گرداننده اعلام می‌کند. حدس درست بمب را خنثی می‌کند، در غیر این صورت بازیکن خارج می‌شود.'],
+['m','شعبده‌باز','هر شب قابلیت یک بازیکن را برای یک شبانه‌روز می‌گیرد؛ دو شب متوالی روی یک نفر ممکن نیست. اگر صاحب اسلحه را انتخاب کند، تیر او روز بعد مشقی می‌شود.'],
+['c','کارآگاه','اعضای مافیا را استعلام می‌گیرد. استعلام آل کاپون همیشه منفی است.'],
+['c','دکتر','هر شب هدف مافیا را حدس می‌زند و نجات می‌دهد. فقط یک بار می‌تواند خودش را نجات دهد.'],
+['c','حرفه‌ای','تنها شهروندی که شب دو تیر دارد. شلیک به شهروند یا زودیاک باعث خروج خودش می‌شود. زودیاک با تیر او کشته نمی‌شود.'],
+['c','تفنگدار','در طول بازی دو تفنگ با تیر مشقی و یک تفنگ با تیر جنگی مخفیانه به بازیکنان می‌دهد. دارنده تیر جنگی اگر هدف قرار بگیرد، خارج می‌شود.'],
+['c','محافظ','هنگام بمب‌گذاری و در خواب نیمروزی می‌تواند به‌جای فرد هدف کد را حدس بزند؛ حدس درست هر دو را در بازی نگه می‌دارد. اگر خودش هدف بمب باشد، کد درست را از گرداننده می‌گیرد. با تیر زودیاک خارج نمی‌شود و زودیاک خارج خواهد شد.'],
+['c','اوشن','هر شب دو شهروند را جداگانه بیدار می‌کند. اگر نقش شهروندی آن‌ها را درست تشخیص دهد می‌تواند مشورت کند (صحبت از هویت نقش‌ها ممنوع). تشخیص اشتباه یعنی خروج روز بعد.'],
+['c','شهروند ساده',SD,2],
+['i','زودیاک','نقش مستقل که تنها برای پیروزی می‌کوشد. شب‌های زوج می‌تواند به شهروند یا مافیا شلیک کند و در روزهای فرد برای شهر اعلامیه می‌نویسد. اگر محافظ هدف تیرش باشد، خودش خارج می‌شود.']]},
+god:{n:'پدرخوانده',ds:'سناریوی ۱۱ نفره با نقش مستقل جک و کارت‌های اختصاصی حرکت آخر.',rules:'تیم مافیا در هر شب فقط یکی از قابلیت‌های حس ششم، شلیک یا خریداری را استفاده می‌کند. پیروزی مافیا: برابری مافیا و شهروند. پیروزی شهروند: حذف تمام مافیا.',r:[
+['m','پدرخوانده','یک جلیقه دارد و با تیر اول خارج نمی‌شود. با حس ششم شب نقش یک بازیکن را حدس می‌زند؛ اگر درست باشد، صبح آن فرد خارج می‌شود، حتی با جلیقه یا نجات دکتر.'],
+['m','ماتادور','هر شب توانایی یک بازیکن را می‌گیرد. انتخاب یک نفر در دو شب متوالی ممکن نیست.'],
+['m','سال گودمن','اگر یکی از مافیاها حذف شده باشد، یک بار می‌تواند با تشخیص شهروند ساده، او را بخرد و مافیای ساده کند.'],
+['c','دکتر واتسون','هر شب یک نفر را نجات می‌دهد. نجات خودش فقط یک بار ممکن است؛ سایرین بدون محدودیت.'],
+['c','کنستانتین','یک بار در بازی می‌تواند یک بازیکن حذف‌شده را برگرداند، به شرط افشا نشدن هویت نقش او.'],
+['c','لئون حرفه‌ای','تنها شهروندی که شب شلیک می‌کند. شلیک به مافیا (جز پدرخوانده) او را حذف می‌کند؛ شلیک به شهروند، خودش را حذف می‌کند.'],
+['c','همشهری کین','اگر شب مافیا را درست حدس بزند، صبح گرداننده نقش او را برای همه آشکار می‌کند و شب بعد همشهری کین خارج می‌شود. اگر آن فرد صبح کشته معرفی شود، کین می‌ماند و دوباره می‌تواند استفاده کند. نقش فرد انتخاب‌شده به کین گفته نمی‌شود.'],
+['c','شهروند ساده','وظیفه استدلال و شناسایی مافیا و کمک به پیروزی شهروندان.',3],
+['i','جک (نوسترآداموس)','در شب معارفه سه نفر را به گرداننده نشان می‌دهد و تعداد مافیاهای میان آن‌ها (بدون پدرخوانده) را می‌شنود. سپس تصمیم می‌گیرد در تیم مافیا یا شهروند بازی کند. با شلیک شب خارج نمی‌شود. اگر استعلام بیش از یک نفر مثبت باشد، باید مافیا شود.']]},
+baz:{n:'بازپرس',ds:'سناریوی دقیقاً ۱۰ نفره، بدون مافیای ساده و اسنایپر.',rules:'ترتیب بیدار شدن: محقق، کل تیم مافیا، شیاد، کارآگاه، پزشک، بازپرس. اگر بازپرس شب کشته شود بازپرسی انجام می‌شود. اگر یکی از دو نفر بازپرسی شات شود قابلیت به بازپرس برمی‌گردد. سوداگری یا یاکوزایی: اگر رئیس مافیا زنده است، مافیا می‌تواند یک شب یکی از اعضا را فدا کند و با شهروند ساده یا رویین‌تن مذاکره کند؛ در صورت موفقیت او همان شب بیدار شده و مافیا را می‌شناسد. اگر فقط رئیس مانده، خودش هم می‌تواند فدا شود.',r:[
+['m','رئیس مافیا','شلیک شب به دست اوست. هانتر نمی‌تواند او را با خودش خارج کند. استعلام او همیشه منفی است.'],
+['m','ناتو','تیم مافیا یک بار در بازی می‌تواند نقش یک شهروند نقش‌دار را حدس بزند. اگر درست باشد، آن شهروند تحت هر شرایطی خارج می‌شود.'],
+['m','شیاد','باید به دنبال کارآگاه باشد. اگر او را انتخاب کند، استعلام هر شخص برای کارآگاه منفی می‌شود. هر شب می‌تواند یک نفر را انتخاب کند، حتی تکراری.'],
+['c','محقق','به‌جز شب معارفه، هر شب خود را به یک نفر گره می‌زند. اگر محقق با شلیک یا رأی خارج شود و آن فرد رئیس مافیا نباشد، او هم خارج می‌شود. اگر رئیس مافیا را انتخاب کند، خودش خارج نمی‌شود.'],
+['c','رویین‌تن','در شب نامیرا است و کشته نمی‌شود. امکان مذاکره با او وجود دارد.'],
+['c','بازپرس','یک بار در بازی دو نفر را به دفاعیه می‌آورد؛ هر کدام دو بار غیرمتوالی، هر بار ۳۰ ثانیه. سپس تصمیم می‌گیرد رأی‌گیری بین آن دو انجام شود یا نه.'],
+['c','دکتر','یک نجات دارد و یک بار می‌تواند خودش را نجات دهد.'],
+['c','کارآگاه','استعلام یک بازیکن را می‌گیرد. استعلام رئیس مافیا منفی است.'],
+['c','شهروند ساده','کمک به شناسایی مافیا و رأی دادن به اعضای مافیا.',2]]}
+};
+const CARDS=['تغییر چهره','سکوت بره‌ها','ذهن زیبا','دستبند','افشای هویت'];
+const cnt=s=>s.r.reduce((a,r)=>a+(r[3]||1),0);
+const rnd=n=>{const a=new Uint32Array(1),m=Math.floor(2**32/n)*n;do crypto.getRandomValues(a);while(a[0]>=m);return a[0]%n};
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let v={n:'home',id:null},spin=false;
+const NV={home:'home',players:'players',set:'set'};
+const V={
+home:()=>{const m=(i,t,s,n)=>`<div class="card mi" data-a="go" data-n="${n}"><i>${i}</i><div><h3>${t}</h3><small>${s}</small></div><em>‹</em></div>`;return `<span class="pill">MAFIA</span><h1>مدیریت <b>مافیا</b></h1>`+(S.d&&!S.d.done?m('▶','ادامه توزیع نقش‌ها','نوبت بازیکن شماره '+fa((S.d.step|0)+1),'reveal'):'')+m('☰','مدیریت بازیکنان',fa(S.p.length)+' بازیکن ثبت‌شده','players')+m('◈','انتخاب سناریو و توزیع نقش‌ها','زودیاک، پدرخوانده، بازپرس','scn')+m('⚙','تنظیمات','حذف اطلاعات و شروع تازه','set')},
+players:()=>`<span class="pill">PLAYERS</span><h1>مدیریت <b>بازیکنان</b></h1><p class="s">تعداد کل: ${fa(S.p.length)} نفر. فهرست در مرورگر ذخیره می‌شود و برای بازی‌های بعد می‌ماند.</p>
+<div class="card"><input id="nm" placeholder="نام بازیکن جدید" maxlength="30" autocomplete="off"><button class="btn" data-a="add">افزودن بازیکن</button></div>
+<div class="card">${S.p.length?S.p.map((p,i)=>`<div class="row"><span>${fa(i+1)}. ${esc(p)}</span><div class="acts"><button class="btn g sm" data-a="edit" data-i="${i}">ویرایش</button><button class="btn d sm" data-a="del" data-i="${i}">حذف</button></div></div>`).join('')+'<button class="btn d" data-a="clr">حذف همه بازیکنان</button>':'<p class="s">هنوز بازیکنی ثبت نشده است.</p>'}</div>`,
+scn:()=>`<span class="pill">SCENARIOS</span><h1>انتخاب <b>سناریو</b></h1>`+Object.entries(SC).map(([k,s])=>`<div class="card" data-a="go" data-n="sd" data-id="${k}" style="cursor:pointer"><h3>${s.n}</h3><p class="s">${s.ds}</p><p class="s">${fa(cnt(s))} نقش · ${fa(cnt(s))} بازیکن</p></div>`).join(''),
+sd:()=>{const s=SC[v.id];return `<span class="pill">SCENARIO</span><h1>${s.n}</h1><p class="s">${s.ds}<br>تعداد نقش‌ها و بازیکنان مورد نیاز: ${fa(cnt(s))}</p>`+['m','c','i'].map(t=>{const rs=s.r.filter(r=>r[0]==t);if(!rs.length)return '';return `<div class="card"><h3><span class="tag ${CL[t]}">${T[t]}</span> ${fa(rs.reduce((a,r)=>a+(r[3]||1),0))} نفر</h3>`+rs.map(r=>`<div class="role"><b>${r[1]}${r[3]?' ×'+fa(r[3]):''}</b><p class="s">${r[2]}</p></div>`).join('')+'</div>'}).join('')+`<div class="card"><h3>قوانین و شرایط پیروزی</h3><p class="s">${s.rules}</p></div><button class="btn" data-a="go" data-n="deal" data-id="${v.id}">توزیع نقش‌ها</button>`},
+deal:()=>{const s=SC[v.id],n=cnt(s),h=S.p.length,ok=n===h;return `<span class="pill">DEAL</span><h1>توزیع <b>نقش‌ها</b></h1><div class="card"><h3>${s.n}</h3><p class="s">بازیکنان لازم: ${fa(n)}<br>بازیکنان ثبت‌شده: ${fa(h)}</p><p style="margin-top:10px;color:${ok?'#37d39a':'#ff6b73'}">${ok?'تعداد بازیکنان با سناریو مطابقت دارد.':(h<n?`${fa(n-h)} بازیکن کم است.`:`${fa(h-n)} بازیکن اضافه است.`)}</p></div>${ok?'<button class="btn" data-a="deal">توزیع تصادفی نقش‌ها</button>':'<button class="btn" data-a="go" data-n="players">رفتن به مدیریت بازیکنان</button>'}`},
+reveal:()=>{const d=S.d;if(!d)return '<h1>نقشی <b>توزیع نشده</b></h1><button class="btn" data-a="go" data-n="scn">انتخاب سناریو</button>';const i=d.step|0,a=d.a[i];if(d.done)return `<div class="wait"><span class="pill">پایان</span><h1>نقش‌ها <b>به پایان رسید</b></h1><p class="s">تمام بازیکنان نقش خود را دریافت کردند. بازی آماده شروع است.</p></div>${d.sc=='god'?'<button class="btn g" data-a="go" data-n="last">کارت حرکت آخر</button>':''}<button class="btn" data-a="go" data-n="home">بازگشت به صفحه اصلی</button><button class="btn d" data-a="redeal">توزیع مجدد نقش‌ها</button>`;if(v.rv)return `<div class="wait"><p class="s">بازیکن شماره ${fa(i+1)}</p><div class="rn pop">${a.r}</div><div><span class="tag ${CL[a.t]}">تیم ${T[a.t]}</span></div><p class="s" style="margin:18px 0">${a.d}</p></div><button class="btn" data-a="next">مخفی کردن نقش و رفتن به نفر بعد</button>`;return `<div class="wait"><span class="pill">${fa(i+1)} از ${fa(d.a.length)}</span><h1>نوبت بازیکن <b>شماره ${fa(i+1)}</b></h1><p class="s">گوشی را به بازیکن شماره ${fa(i+1)} (${esc(a.p)}) تحویل دهید. برای مشاهده نقش، دکمه زیر را بزنید.</p></div><button class="btn" data-a="show">نمایش نقش من</button>`},
+last:()=>{if(!S.d||S.d.sc!='god'||!S.d.done)return '<h1>کارت <b>حرکت آخر</b></h1><p class="s">این بخش فقط پس از توزیع نقش‌های سناریوی پدرخوانده فعال می‌شود.</p><button class="btn" data-a="go" data-n="scn">انتخاب سناریو</button>';const left=CARDS.filter(c=>!S.l.used.includes(c));return `<span class="pill">PADRKHANDE</span><h1>کارت <b>حرکت آخر</b></h1><div class="card"><div class="lm" id="lc">${S.l.cur?`<span class="pop">${S.l.cur}</span>`:'؟'}</div><button class="btn" data-a="draw" ${left.length?'':'disabled'}>${left.length?'انتخاب کارت':'همه کارت‌ها انتخاب شدند'}</button></div><div class="card"><p class="s">کارت‌های مجموعه (${fa(left.length)} از ۵ باقی‌مانده):</p>${CARDS.map(c=>`<div class="row ${S.l.used.includes(c)?'used':''}"><span>${c}</span></div>`).join('')}<button class="btn d" data-a="rst">شروع مجدد مجموعه</button></div>`},
+set:()=>`<span class="pill">SETTINGS</span><h1><b>تنظیمات</b></h1><div class="card"><p class="s">داده‌ها فقط در همین مرورگر ذخیره می‌شوند.</p><button class="btn d" data-a="clr">حذف همه بازیکنان</button><button class="btn d" data-a="all">حذف همه اطلاعات و بازی فعلی</button></div>`
+};
+function render(){$('#app').innerHTML='<div class="pg">'+V[v.n]()+'</div>';$('nav').style.display=(v.n=='reveal'&&S.d&&!S.d.done)?'none':'flex';const g=NV[v.n]||'scn';document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.g==g))}
+const go=(n,id)=>{v={n,id:id||v.id};render();scrollTo(0,0)};
+function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',2200)}
+function modal(t,inp,ok,cb,dn){const m=$('#md');m.style.display='flex';m.innerHTML=`<div class="box"><h3>${t}</h3>${inp!=null?`<input id="mi" style="margin-top:14px" value="${esc(inp)}">`:''}<button class="btn ${dn?'d':''}" id="mo">${ok}</button><button class="btn g" id="mc">انصراف</button></div>`;$('#mc').onclick=()=>m.style.display='none';$('#mo').onclick=()=>{const x=inp!=null?$('#mi').value:null;if(cb(x)!==false)m.style.display='none'};if(inp!=null)$('#mi').focus()}
+const dup=(n,skip)=>S.p.some((p,i)=>i!==skip&&p.trim().toLowerCase()===n.toLowerCase());
+const A={
+go:e=>go(e.dataset.n,e.dataset.id),
+add:()=>{const n=$('#nm').value.trim();if(!n)return toast('نام بازیکن نمی‌تواند خالی باشد.');if(dup(n))return toast('این بازیکن قبلاً ثبت شده است.');S.p.push(n);sv();render();$('#nm').focus()},
+edit:e=>{const i=+e.dataset.i;modal('ویرایش نام بازیکن',S.p[i],'ذخیره',x=>{x=x.trim();if(!x){toast('نام خالی است.');return false}if(dup(x,i)){toast('نام تکراری است.');return false}S.p[i]=x;sv();render()})},
+del:e=>{const i=+e.dataset.i;modal(`حذف «${esc(S.p[i])}»؟`,null,'حذف',()=>{S.p.splice(i,1);sv();render()},1)},
+clr:()=>modal('همه بازیکنان حذف شوند؟',null,'بله، حذف شود',()=>{S.p=[];sv();render()},1),
+all:()=>modal('همه اطلاعات حذف شود؟',null,'بله، حذف شود',()=>{S.p=[];S.d=null;S.l={used:[],cur:null};sv();render()},1),
+deal:(e,F)=>{const f=()=>{const s=SC[v.id],rs=[];s.r.forEach(r=>{for(let i=0;i<(r[3]||1);i++)rs.push(r)});shuf(rs);S.d={sc:v.id,step:0,done:false,a:S.p.map((p,i)=>({p,t:rs[i][0],r:rs[i][1],d:rs[i][2]}))};S.l={used:[],cur:null};sv();go('reveal')};S.d&&!F?modal('بازی قبلی پاک و نقش‌ها دوباره توزیع شود؟',null,'توزیع',f,1):f()},
+redeal:()=>modal('نقش‌ها دوباره توزیع شود؟ توزیع فعلی پاک می‌شود.',null,'توزیع مجدد',()=>{v.id=S.d.sc;A.deal(0,1)},1),
+show:()=>{v.rv=true;render()},next:()=>{const d=S.d;if(!d||d.done)return;d.step=(d.step|0)+1;if(d.step>=d.a.length)d.done=true;v.rv=false;sv();render();scrollTo(0,0)},
+draw:()=>{if(spin)return;const left=CARDS.filter(c=>!S.l.used.includes(c));if(!left.length)return;spin=true;const el=$('#lc');let k=0;const t=setInterval(()=>{el.textContent=CARDS[rnd(5)];if(++k>14){clearInterval(t);const c=left[rnd(left.length)];S.l.cur=c;S.l.used.push(c);sv();spin=false;render()}},90)},
+rst:()=>modal('مجموعه کارت‌ها از نو شروع شود؟',null,'شروع مجدد',()=>{S.l={used:[],cur:null};sv();render()},1)
+};
+document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(el&&A[el.dataset.a])A[el.dataset.a](el)});
+document.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.id=='nm')A.add()});
+render();
+</script></body></html>
